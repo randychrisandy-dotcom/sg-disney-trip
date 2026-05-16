@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Singapore Trip · 18–23 May 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SG Trip">
+<meta name="theme-color" content="#1c1917">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --bg:#f6f2ec;
+    --paper:#fffdf9;
+    --paper-2:#f0ebe2;
+    --ink:#1c1917;
+    --ink-2:#57534e;
+    --ink-3:#a8a29e;
+    --line:#e7e0d4;
+    --line-2:#d6cdbb;
+    --rose:#b03a5b;
+    --rose-soft:#f7e5ec;
+    --teal:#1f6f6b;
+    --teal-soft:#dceae8;
+    --amber:#b4731a;
+    --amber-soft:#f7e9cf;
+    --green:#3f6b34;
+    --indigo:#3a4a7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"SF Pro Text","Helvetica Neue",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{padding:0 0 80px;min-height:100vh}
+  .app{max-width:480px;margin:0 auto;padding:16px 16px 0}
+  .serif{font-family:ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-0.01em}
+
+  /* Header */
+  .hero{padding:20px 4px 16px;border-bottom:1px solid var(--line)}
+  .hero .eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+  .hero h1{font-family:ui-serif,Georgia,serif;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-0.02em}
+  .hero .sub{font-size:13px;color:var(--ink-2);margin-top:6px}
+  .countdown{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink-2)}
+  .countdown .dot{width:6px;height:6px;border-radius:50%;background:var(--rose)}
+
+  /* Tabs */
+  .nav{display:flex;overflow-x:auto;gap:4px;margin:16px -16px 0;padding:0 16px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .tab{flex-shrink:0;padding:8px 14px;background:transparent;border:1px solid transparent;border-radius:999px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+  .tab:hover{color:var(--ink)}
+  .tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .tab .ico{font-size:14px}
+
+  /* Pages */
+  .page{display:none;padding:16px 0 0}
+  .page.on{display:block}
+  .section-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-3);margin:20px 0 10px;font-weight:600}
+  .section-label:first-child{margin-top:8px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--paper);border:1px solid var(--line);padding:14px 12px;border-radius:6px}
+  .stat .v{font-family:ui-serif,Georgia,serif;font-size:22px;letter-spacing:-0.02em}
+  .stat .l{font-size:11px;color:var(--ink-2);margin-top:2px;letter-spacing:0.04em}
+
+  /* Today panel */
+  .today{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--rose);padding:14px 16px;margin-top:14px}
+  .today .lbl{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:6px}
+  .today .ttl{font-family:ui-serif,Georgia,serif;font-size:18px;line-height:1.25;margin-bottom:4px}
+  .today .bd{font-size:13px;color:var(--ink-2)}
+
+  /* Quick links */
+  .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .q{background:var(--paper);border:1px solid var(--line);padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s}
+  .q:hover{border-color:var(--ink-3)}
+  .q .ico{font-size:18px;display:block;margin-bottom:8px}
+  .q .ql{font-size:13px;font-weight:600}
+  .q .qs{font-size:11px;color:var(--ink-2);margin-top:2px}
+
+  /* Day card */
+  .day{background:var(--paper);border:1px solid var(--line);padding:14px;margin-bottom:8px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .15s}
+  .day:hover{border-color:var(--ink-3)}
+  .day .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:ui-serif,Georgia,serif;font-size:18px;background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+  .day .info{flex:1;min-width:0}
+  .day .meta{font-size:11px;color:var(--ink-2);letter-spacing:0.04em;text-transform:uppercase}
+  .day .ttl{font-family:ui-serif,Georgia,serif;font-size:16px;margin-top:2px;line-height:1.3}
+  .day .prog{margin-top:8px;display:flex;align-items:center;gap:8px}
+  .day .bar{flex:1;height:2px;background:var(--line);overflow:hidden}
+  .day .fill{height:100%;background:var(--ink)}
+  .day .pct{font-size:11px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+  /* Modal */
+  .modal{display:none;position:fixed;inset:0;background:rgba(28,25,23,0.5);z-index:100;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+  .modal.on{display:flex}
+  .sheet{background:var(--bg);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;border-radius:18px 18px 0 0;border-top:1px solid var(--line);position:relative;animation:slide .25s ease-out}
+  @keyframes slide{from{transform:translateY(20px);opacity:.7}to{transform:translateY(0);opacity:1}}
+  .sheet-grip{width:36px;height:3px;background:var(--line-2);border-radius:2px;margin:10px auto 0}
+  .sheet-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--paper);border:1px solid var(--line);cursor:pointer;font-size:18px;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+  .sheet-body{padding:24px 20px 32px}
+  .sheet-eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .sheet-title{font-family:ui-serif,Georgia,serif;font-size:22px;line-height:1.2;margin-bottom:16px;letter-spacing:-0.01em}
+
+  /* Itinerary items */
+  .item{display:grid;grid-template-columns:54px 1fr auto;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none}
+  .item .tm{font-family:ui-serif,Georgia,serif;font-size:14px;color:var(--ink);padding-top:1px;font-variant-numeric:tabular-nums}
+  .item .body .t{font-size:14px;font-weight:600;line-height:1.3}
+  .item .body .d{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+  .item.s{background:linear-gradient(90deg,var(--rose-soft) 0%,transparent 60%);margin:0 -14px;padding:14px}
+  .item.s .t::before{content:"✦ ";color:var(--rose);font-weight:400}
+  .item.done .t{color:var(--ink-3);text-decoration:line-through}
+  .item.done .d{color:var(--ink-3)}
+  .check{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:all .15s;align-self:flex-start;margin-top:1px}
+  .check:hover{border-color:var(--ink-2)}
+  .check.k{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+  /* Surprise card */
+  .surp{background:var(--paper);border:1px solid var(--line);padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+  .surp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--rose)}
+  .surp.done{opacity:.55}
+  .surp.done .surp-title{text-decoration:line-through}
+  .surp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+  .surp-meta{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rose);font-weight:600}
+  .surp-title{font-family:ui-serif,Georgia,serif;font-size:17px;margin-top:4px;line-height:1.25;color:var(--ink)}
+  .surp-body{font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:6px}
+  .surp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .surp-cost{font-size:12px;color:var(--ink-2)}
+  .surp-num{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-family:ui-serif,Georgia,serif;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+  /* Doc card */
+  .doc{background:var(--paper);border:1px solid var(--line);padding:14px;margin-bottom:8px;cursor:pointer}
+  .doc-head{display:flex;gap:12px;align-items:center}
+  .doc-ico{flex-shrink:0;width:38px;height:38px;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .doc-name{font-size:14px;font-weight:600}
+  .doc-sub{font-size:12px;color:var(--ink-2);margin-top:1px}
+  .doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .doc-grid .lbl{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .doc-grid .val{font-size:13px;color:var(--ink);font-weight:500}
+  .doc-grid .val.empty{color:var(--ink-3);font-weight:400;font-style:italic}
+  .doc-edit{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .doc-edit.on{display:block}
+  .doc-edit .hint{font-size:12px;color:var(--ink-2);margin-top:6px;font-style:italic}
+
+  /* Inputs */
+  .input{display:block;width:100%;padding:10px 12px;background:var(--paper);border:1px solid var(--line-2);font:inherit;font-size:14px;color:var(--ink);margin-bottom:8px;border-radius:4px}
+  .input:focus{outline:none;border-color:var(--ink)}
+  textarea.input{min-height:80px;resize:vertical;line-height:1.5}
+
+  /* Finance */
+  .total{background:var(--ink);color:var(--paper);padding:20px;text-align:center;margin-bottom:14px}
+  .total .v{font-family:ui-serif,Georgia,serif;font-size:32px;letter-spacing:-0.02em}
+  .total .l{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:.7;margin-top:4px}
+  .total .idr{font-size:11px;opacity:.6;margin-top:6px}
+  .btn{display:block;width:100%;padding:12px;background:var(--ink);color:var(--paper);border:none;font:inherit;font-size:14px;font-weight:500;cursor:pointer;border-radius:4px;transition:opacity .15s}
+  .btn:hover{opacity:.85}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.rose{background:var(--rose)}
+  .form{display:none;background:var(--paper);border:1px solid var(--line);padding:14px;margin-top:10px;border-radius:4px}
+  .form.on{display:block}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  .pill{padding:6px 12px;background:var(--bg);border:1px solid var(--line-2);font-size:12px;cursor:pointer;border-radius:999px;color:var(--ink-2)}
+  .pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .cat-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+  .cat-row:first-child{border-top:none}
+  .cat-row .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .exp{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+  .exp:first-child{border-top:none}
+  .exp .d{font-weight:500}
+  .exp .c{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:0.05em;margin-top:2px}
+  .exp .a{font-variant-numeric:tabular-nums;font-weight:600;align-self:center}
+  .empty-state{padding:24px;text-align:center;color:var(--ink-3);font-size:13px;background:var(--paper);border:1px dashed var(--line-2)}
+
+  /* Journal */
+  .jentry{background:var(--paper);border:1px solid var(--line);padding:14px;margin-bottom:10px}
+  .jentry h3{font-family:ui-serif,Georgia,serif;font-size:15px;font-weight:500;margin-bottom:8px}
+  .mood{display:flex;gap:4px;margin-bottom:8px}
+  .mb{flex:1;padding:8px 0;background:var(--bg);border:1px solid var(--line);font-size:18px;cursor:pointer;border-radius:4px}
+  .mb.on{border-color:var(--ink);background:var(--paper-2)}
+
+  /* Photos */
+  .pgroup{margin-bottom:16px}
+  .pgh{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;align-items:baseline}
+  .pgh .ttl{font-weight:600}
+  .pgh .ct{font-size:11px;color:var(--ink-2)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .ph{aspect-ratio:1;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:pointer;color:var(--ink-3);font-size:20px}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph input{display:none}
+
+  /* Tools */
+  .mrt{background:var(--paper);border:1px solid var(--line);padding:14px;margin-bottom:8px}
+  .mrt .rt{font-weight:600;font-size:13px;margin-bottom:6px}
+  .mrt .rs{font-size:12.5px;color:var(--ink-2);line-height:1.7}
+  .ll{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:0.04em;margin:0 1px}
+  .le{background:#d4e8c5;color:#3f6b34}
+  .ln{background:#dfd5ef;color:#4a3a85}
+  .lc{background:#f7e0bc;color:#7a4f0c}
+  .ld{background:#cfdef0;color:#264a73}
+  .contact{display:flex;align-items:center;gap:12px;padding:12px;background:var(--paper);border:1px solid var(--line);margin-bottom:6px}
+  .contact .ico{width:32px;height:32px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;border-radius:50%}
+  .contact .name{font-size:13px;font-weight:600}
+  .contact .num{font-size:12px;color:var(--ink-2)}
+  .phrase{background:var(--paper);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px}
+  .phrase .q{font-family:ui-serif,Georgia,serif;font-size:14px;line-height:1.3}
+  .phrase .a{font-size:11.5px;color:var(--ink-2);margin-top:3px}
+
+  /* Recap */
+  .recap-hero{background:var(--ink);color:var(--paper);padding:24px 20px;margin-bottom:14px;text-align:center}
+  .recap-hero h2{font-family:ui-serif,Georgia,serif;font-size:26px;letter-spacing:-0.02em;margin-bottom:4px}
+  .recap-hero p{font-size:12px;opacity:.7;letter-spacing:0.1em;text-transform:uppercase}
+  .recap-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .recap-stat{background:var(--paper);border:1px solid var(--line);padding:14px 10px;text-align:center}
+  .recap-stat .v{font-family:ui-serif,Georgia,serif;font-size:22px;letter-spacing:-0.02em}
+  .recap-stat .l{font-size:10px;color:var(--ink-2);margin-top:3px;letter-spacing:0.06em;text-transform:uppercase}
+  .recap-day{background:var(--paper);border:1px solid var(--line);margin-bottom:10px}
+  .recap-day-head{display:flex;align-items:center;gap:12px;padding:14px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+  .recap-day-num{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:ui-serif,Georgia,serif;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .recap-day-title{font-family:ui-serif,Georgia,serif;font-size:15px}
+  .recap-day-date{font-size:11px;color:var(--ink-2);margin-top:2px}
+  .recap-day-mood{font-size:20px;margin-left:auto}
+  .recap-day-body{padding:14px}
+  .recap-journal{font-size:13px;color:var(--ink-2);line-height:1.65;font-style:italic;margin-bottom:10px}
+  .recap-journal:empty::before{content:"No journal entry for this day.";color:var(--ink-3)}
+  .recap-surp-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}
+  .recap-surp-item:first-child{border-top:none}
+  .recap-surp-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+  .recap-surp-dot.done{background:var(--ink);color:var(--paper)}
+  .recap-surp-dot.miss{background:var(--line);color:var(--ink-3)}
+  .recap-exp-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+  .recap-exp-row:first-child{border-top:none}
+  .recap-exp-row .amt{font-weight:600;font-variant-numeric:tabular-nums}
+  .recap-total{background:var(--ink);color:var(--paper);padding:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .recap-total .lbl{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:.7}
+  .recap-total .val{font-family:ui-serif,Georgia,serif;font-size:22px}
+  .recap-empty{color:var(--ink-3);font-size:13px;font-style:italic;padding:4px 0}
+
+  /* Toast */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:all .2s;z-index:200}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="eyebrow">Singapore · 18–23 May 2026</div>
+    <h1>Randy, Candice<br>& Baby</h1>
+    <div class="sub">A six-day journey, one big birthday.</div>
+    <div class="countdown"><span class="dot"></span><span id="cd">Loading…</span></div>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button class="tab on" data-pg="home"><span class="ico">⌂</span>Home</button>
+    <button class="tab" data-pg="days"><span class="ico">◷</span>Days</button>
+    <button class="tab" data-pg="surp"><span class="ico">✦</span>Birthday</button>
+    <button class="tab" data-pg="docs"><span class="ico">✈</span>Docs</button>
+    <button class="tab" data-pg="fin"><span class="ico">$</span>Money</button>
+    <button class="tab" data-pg="jrn"><span class="ico">✎</span>Journal</button>
+    <button class="tab" data-pg="pho"><span class="ico">▣</span>Photos</button>
+    <button class="tab" data-pg="tls"><span class="ico">⊕</span>Tools</button>
+    <button class="tab" data-pg="recap"><span class="ico">★</span>Recap</button>
+  </nav>
+
+  <main>
+
+  <section class="page on" id="p-home">
+    <div class="today">
+      <div class="lbl">Today's focus</div>
+      <div class="ttl" id="tdt">Loading…</div>
+      <div class="bd" id="tdb"></div>
+    </div>
+
+    <div class="section-label">At a glance</div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stk">0/0</div><div class="l">Tasks done</div></div>
+      <div class="stat"><div class="v" id="ssp">0/6</div><div class="l">Surprises</div></div>
+      <div class="stat"><div class="v" id="ssd">S$0</div><div class="l">Spent</div></div>
+    </div>
+
+    <div class="section-label">Quick access</div>
+    <div class="quick">
+      <button class="q" data-pg="days"><span class="ico">◷</span><div class="ql">Schedule</div><div class="qs">All six days</div></button>
+      <button class="q" data-pg="surp"><span class="ico">✦</span><div class="ql">Surprises</div><div class="qs">Six for Candice</div></button>
+      <button class="q" data-pg="docs"><span class="ico">✈</span><div class="ql">Documents</div><div class="qs">Flights & tickets</div></button>
+      <button class="q" data-pg="tls"><span class="ico">⊕</span><div class="ql">Toolkit</div><div class="qs">MRT, contacts</div></button>
+    </div>
+
+    <div class="section-label">Trip overview</div>
+    <div id="dch"></div>
+  </section>
+
+  <section class="page" id="p-days">
+    <div class="section-label">Six days · tap to expand</div>
+    <div id="dcl"></div>
+  </section>
+
+  <section class="page" id="p-surp">
+    <div class="section-label">For Candice · six surprises</div>
+    <div id="spl"></div>
+  </section>
+
+  <section class="page" id="p-docs">
+    <div class="section-label">Flight & cruise</div>
+    <div class="doc" data-toggle="d-sq">
+      <div class="doc-head">
+        <div class="doc-ico">✈</div>
+        <div><div class="doc-name">SQ949 Bali → Singapore</div><div class="doc-sub">18 May · 07:24 departure</div></div>
+      </div>
+      <div class="doc-grid">
+        <div><div class="lbl">Departs</div><div class="val">07:24 DPS</div></div>
+        <div><div class="lbl">Arrives</div><div class="val">09:55 SIN T3</div></div>
+        <div><div class="lbl">Duration</div><div class="val">2h 45m</div></div>
+        <div><div class="lbl">Booking</div><div class="val empty" data-show="d-sqR">Tap to set</div></div>
+      </div>
+      <div class="doc-edit" id="d-sq">
+        <input class="input" placeholder="PNR / booking reference" data-save="d-sqR">
+        <div class="hint">Online check-in opens 24 hours before. Request a bassinet row.</div>
+      </div>
+    </div>
+
+    <div class="doc" data-toggle="d-dc">
+      <div class="doc-head">
+        <div class="doc-ico">⚓</div>
+        <div><div class="doc-name">Disney Adventure Cruise</div><div class="doc-sub">3 nights · 18–21 May · Verandah</div></div>
+      </div>
+      <div class="doc-grid">
+        <div><div class="lbl">Check-in</div><div class="val">12:15 PM, 18 May</div></div>
+        <div><div class="lbl">Terminal</div><div class="val">Marina Bay Cruise</div></div>
+        <div><div class="lbl">Booking #</div><div class="val empty" data-show="d-dcR">Tap to set</div></div>
+        <div><div class="lbl">Cabin</div><div class="val empty" data-show="d-dcC">Tap to set</div></div>
+      </div>
+      <div class="doc-edit" id="d-dc">
+        <input class="input" placeholder="Booking reference" data-save="d-dcR">
+        <input class="input" placeholder="Cabin number" data-save="d-dcC">
+        <div class="hint">Open the Disney Cruise Navigator app once on board.</div>
+      </div>
+    </div>
+
+    <div class="doc" data-toggle="d-rt">
+      <div class="doc-head">
+        <div class="doc-ico">✈</div>
+        <div><div class="doc-name">Return SIN → Bali</div><div class="doc-sub">23 May</div></div>
+      </div>
+      <div class="doc-grid">
+        <div><div class="lbl">Flight #</div><div class="val empty" data-show="d-rtF">Tap to set</div></div>
+        <div><div class="lbl">Time</div><div class="val empty" data-show="d-rtT">Tap to set</div></div>
+      </div>
+      <div class="doc-edit" id="d-rt">
+        <input class="input" placeholder="Flight number" data-save="d-rtF">
+        <input class="input" placeholder="Departure time" data-save="d-rtT">
+      </div>
+    </div>
+
+    <div class="section-label">Hotel</div>
+    <div class="doc">
+      <div class="doc-head">
+        <div class="doc-ico">⌂</div>
+        <div><div class="doc-name">Grand Park City Hall</div><div class="doc-sub">21–23 May · Family Room</div></div>
+      </div>
+      <div class="doc-grid">
+        <div><div class="lbl">Address</div><div class="val">10 Coleman St</div></div>
+        <div><div class="lbl">Phone</div><div class="val">+65 6432 5524</div></div>
+        <div><div class="lbl">Check-in</div><div class="val">3 PM or earlier</div></div>
+        <div><div class="lbl">Check-out</div><div class="val">11 AM</div></div>
+      </div>
+    </div>
+
+    <div class="section-label">Attraction tickets</div>
+    <div class="doc"><div class="doc-head"><div class="doc-ico">🐠</div><div><div class="doc-name">Singapore Oceanarium</div><div class="doc-sub">21 May · 10 AM timed entry</div></div></div></div>
+    <div class="doc"><div class="doc-head"><div class="doc-ico">🎢</div><div><div class="doc-name">USS + Express Pass</div><div class="doc-sub">22 May · 2 adults</div></div></div></div>
+    <div class="doc"><div class="doc-head"><div class="doc-ico">🌿</div><div><div class="doc-name">Cloud Forest</div><div class="doc-sub">23 May · 9 AM</div></div></div></div>
+    <div class="doc"><div class="doc-head"><div class="doc-ico">⛵</div><div><div class="doc-name">River Bumboat (surprise)</div><div class="doc-sub">21 May · 6 PM · Clarke Quay</div></div></div></div>
+    <div class="doc"><div class="doc-head"><div class="doc-ico">◈</div><div><div class="doc-name">Changi Jewel Canopy</div><div class="doc-sub">23 May · Level 5</div></div></div></div>
+    <div class="doc" style="background:var(--amber-soft);border-color:var(--amber)"><div class="doc-sub" style="color:var(--ink)">📁 Save every e-ticket in the Google Drive folder "SG Trip 2026" — accessible offline.</div></div>
+  </section>
+
+  <section class="page" id="p-fin">
+    <div class="total">
+      <div class="v">S$ <span id="fsp">0.00</span></div>
+      <div class="l">Total spent</div>
+      <div class="idr">≈ IDR <span id="fid">0</span> · Budget S$6,025–8,727</div>
+    </div>
+    <button class="btn" id="tfBtn">+ Add expense</button>
+    <div class="form" id="ffm">
+      <input class="input" type="number" placeholder="Amount in SGD" id="fam" step="0.01" inputmode="decimal">
+      <input class="input" placeholder="Description" id="fde">
+      <div class="pills" id="catPills">
+        <span class="pill on" data-c="Food">Food</span>
+        <span class="pill" data-c="Transport">Transport</span>
+        <span class="pill" data-c="Attraction">Attraction</span>
+        <span class="pill" data-c="Shopping">Shopping</span>
+        <span class="pill" data-c="Gift">Gift</span>
+        <span class="pill" data-c="Other">Other</span>
+      </div>
+      <button class="btn rose" id="aeBtn">Save expense</button>
+    </div>
+    <div class="section-label">By category</div>
+    <div id="fct"></div>
+    <div class="section-label">Recent</div>
+    <div id="flt"></div>
+  </section>
+
+  <section class="page" id="p-jrn">
+    <div class="section-label">Daily journal · capture the magic</div>
+    <div id="jrl"></div>
+  </section>
+
+  <section class="page" id="p-pho">
+    <div class="section-label">Photo album · tap + to add</div>
+    <div id="phl"></div>
+  </section>
+
+  <section class="page" id="p-tls">
+    <div class="section-label">MRT routes</div>
+    <div class="mrt"><div class="rt">Hotel → Sentosa (Oceanarium / USS)</div><div class="rs">Walk 8m to City Hall MRT<br><span class="ll le">EW</span> City Hall → HarbourFront · 3 stops<br>Sentosa Express → Waterfront · 1 stop<br>S$5.20 / adult · 30 min</div></div>
+    <div class="mrt"><div class="rt">Hotel → Gardens by the Bay</div><div class="rs">Walk 8m to City Hall MRT<br><span class="ll lc">CC</span> City Hall → Bayfront · 1 stop<br>S$0.80 · 15 min</div></div>
+    <div class="mrt"><div class="rt">Hotel → Chinatown / Maxwell</div><div class="rs"><span class="ll le">EW</span> → Raffles Place<br><span class="ll ln">NE</span> change → Chinatown<br>S$0.90 · 18 min</div></div>
+    <div class="mrt"><div class="rt">Hotel → Bugis</div><div class="rs"><span class="ll le">EW</span> City Hall → Bugis · 1 stop<br>Exit D → Haji Lane (10 min walk)<br>S$0.80 · 20 min</div></div>
+    <div class="mrt"><div class="rt">Hotel → Changi Airport</div><div class="rs"><span class="ll le">EW</span> → Tanah Merah → Airport branch<br>Or Grab · S$22–30 · 35–45 min<br><em>Use Grab on Day 6 with heavy bags.</em></div></div>
+
+    <div class="section-label">Emergency contacts</div>
+    <div class="contact"><div class="ico">🚨</div><div style="flex:1"><div class="name">Police / Ambulance</div><div class="num">999 / 995</div></div></div>
+    <div class="contact"><div class="ico">⌂</div><div style="flex:1"><div class="name">Grand Park City Hall</div><div class="num">+65 6432 5524</div></div></div>
+    <div class="contact"><div class="ico">✈</div><div style="flex:1"><div class="name">Singapore Airlines SG</div><div class="num">+65 6223 8888</div></div></div>
+    <div class="contact"><div class="ico">🇮🇩</div><div style="flex:1"><div class="name">Indonesia Embassy SG</div><div class="num">+65 6737 7422</div></div></div>
+
+    <div class="section-label">Useful phrases</div>
+    <div class="phrase"><div class="q">"Plain chicken rice for my son, please."</div><div class="a">Hawker stalls — they'll customise.</div></div>
+    <div class="phrase"><div class="q">"Where's the family lane?"</div><div class="a">MRT and immigration with stroller.</div></div>
+    <div class="phrase"><div class="q">"Top up please."</div><div class="a">EZ-Link at MRT customer service · S$10 min.</div></div>
+
+    <div class="section-label">Singapore facts</div>
+    <div class="phrase"><div class="q">28–33°C · humid · brief rain</div><div class="a">Light clothes, plus a cardigan for AC.</div></div>
+    <div class="phrase"><div class="q">UK 3-pin plugs · 230V</div><div class="a">Same as Bali — chargers work.</div></div>
+    <div class="phrase"><div class="q">1 SGD ≈ IDR 11,800</div><div class="a">Card almost everywhere; cash for hawkers.</div></div>
+  </section>
+
+  <section class="page" id="p-recap">
+    <div id="recap-content"></div>
+  </section>
+
+  </main>
+</div>
+
+<div class="modal" id="mo">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" id="cmBtn" aria-label="Close">×</button>
+    <div class="sheet-body" id="mc"></div>
+  </div>
+</div>
+
+<div class="toast" id="tst"></div>
+
+<script>
+const D = [
+  {n:1, d:'18 May · Mon', t:'Bali → Singapore → Cruise', e:'1', i:[
+    ['05:00','Leave home for DPS','Allow 2.5–3 hrs. Family lane.',0],
+    ['07:24','SQ949 to Singapore','2h 45m. Bassinet row. Snacks.',0],
+    ['10:00','Land Changi T3','Family lane. Singtel SIM S$15. Cash at CIMB ATM.',0],
+    ['10:50','GrabXL → Cruise Centre','S$22–30. 25–35 min. No MRT today.',0],
+    ['11:30','Cruise check-in','Drop bags. Tell agent: "Wife Candice, birthday 21 May."',0],
+    ["12:30","Surprise #1 reveal","Hand phone with Navigator: 'Check what's interesting.' She finds Palo Café booked. Watch her face.",1],
+    ['12:45','Book Navigator app','Palo Café 20 May 7:30pm + Mickey/Stitch meets + 5:45pm dining + shows.',0],
+    ["14:30","Cabin opens","Brief steward: 'Decorate room for Candice on eve of 20 May while we're at Palo.' Roses + balloon.",0],
+    ['16:30','Sail-away · Upper Deck','Starboard side. Mickey dance. Marina Bay skyline. Best photos.',0],
+    ["17:45","Dinner Night 1","Tangled or Frozen restaurant. Tell server son's preferences.",0],
+    ['19:30','Show: Disney Seas Adventure','Walt Disney Theatre · 50 min · aisle-end.',0]
+  ]},
+  {n:2, d:'19 May · Tue', t:'Full sea day', e:'2', i:[
+    ['07:00','Breakfast Pixar Market','Window seat. Toddler-friendly buffet.',0],
+    ['08:00','Mickey & Minnie meet','Imagination Garden. Show son Mickey videos first. Tell handler: "Candice birthday 21 May."',0],
+    ['10:00','Toy Story + Wayfinder pool','Gentle rides + ankle-deep splash. Floaties. SPF 50.',0],
+    ['12:30','Lunch + nap (critical)','12:30–2:30 nap window. Blackout curtains.',0],
+    ['14:30','Marvel + IronCycle','Tell cast "rider swap" — one rides, swap with no re-queue.',0],
+    ['17:45','Dinner Night 2','Same servers from Night 1.',0],
+    ['19:30','Show: Duffy & Friend Ship','Best toddler show. 45 min. Aisle-end.',0],
+    ['21:00','Surprise · cabin delivery','Order strawberries via Navigator. Note: "Because you deserve good things every day. — R"',1]
+  ]},
+  {n:3, d:'20 May · Wed', t:'Birthday eve · the big night', e:'3', i:[
+    ['08:00','Breakfast San Fransokyo','Most visual zone. Big Hero 6. Neon photos.',0],
+    ['09:30','Stitch meet & greet','Discovery Reef. Stitch is cheeky. Photographer ready.',0],
+    ['11:00','Baymax + last pool','Son will copy every move. Film this.',0],
+    ['12:30','Lunch + nap + dress up','Critical recharge. Dress up tonight.',0],
+    ["15:00","Remind cabin steward","'We're at Palo 7:30pm. Please decorate for Candice now.'",0],
+    ['16:00','Buy Stitch plushie secretly','World of Disney. Hide in bag. Give "from son" tomorrow.',1],
+    ["17:00","Surprise · outfit reveal","'I packed this. I thought you'd want to wear something beautiful tonight.'",1],
+    ['17:30','Quick family dinner','Feed son fast. Get him settled.',0],
+    ["19:30","SURPRISE #3 · Palo Café","Italian. Place letter on table: 'I wrote this in Bali. Read it here.' Silence. Then gift. Then birthday dessert.",1],
+    ['21:15','Fireworks at sea','Upper Deck Front Centre. Arrive 20 min early. Only fireworks at sea in the world. Hold her hand. Say nothing.',1],
+    ['22:00','Surprise · decorated cabin','At door, step aside, let her walk in first. Steward has set up. Say only: "Happy birthday, Candice."',1]
+  ]},
+  {n:4, d:'21 May · Thu', t:'Her birthday · disembark + city', e:'4', i:[
+    ['07:00','Good morning, birthday girl','First words: "Good morning birthday girl. Last night was just the preview."',1],
+    ['07:30','Birthday itinerary note','At breakfast give her the note: "What I planned for you, Candice."',1],
+    ['09:00','Disembark + luggage','Tip steward S$20–25 in thank-you envelope.',0],
+    ['09:30','MRT to hotel','HarbourFront NE → Clarke Quay · 4 stops. Buy 2× EZ-Link S$12 each.',0],
+    ['10:30','Surprise · hotel + card','Place "from your son" card on pillow first. Then bring Candice in. Birthday setup + card.',1],
+    ['11:30','MRT to Oceanarium','EW → HarbourFront → Sentosa Express. 30 min.',0],
+    ['12:00','Singapore Oceanarium','Open Ocean panel, Moon Jellyfish, Pier Adventure. 2.5 hrs.',0],
+    ['14:30','Maxwell lunch','Tian Tian Chicken Rice #01-10. Zhen Zhen Porridge for son.',0],
+    ['15:30','Nap window','Back to hotel. Essential before evening.',0],
+    ['16:30','CHIJMES + cathedral','5 min from hotel. Free Gothic courtyard. Coffee at HVALA.',0],
+    ["17:45","Surprise · river boat","'Let's walk by the river.' At jetty: 'We're going on a birthday boat.'",1],
+    ['18:00','Bumboat cruise','40 min. Open deck. Sunset over Marina Bay.',0],
+    ['19:30','Spectra at MBS','8 PM Event Plaza. Free 15-min water + light show.',0],
+    ['20:00','Surprise · tablescape','Pre-arranged birthday cake. Team sings "Happy Birthday, Candice."',1]
+  ]},
+  {n:5, d:'22 May · Fri', t:'Bugis + Kampong Glam + USS', e:'5', i:[
+    ['07:30','Breakfast + USS bag','Swimsuit, SPF 50, diapers ×4, snacks, poncho.',0],
+    ['09:00','MRT to Bugis','City Hall → Bugis (1 stop). Exit D → Haji Lane.',0],
+    ['09:15','Haji Lane','Empty + golden light. Murals at toddler eye level.',0],
+    ['10:00','Sultan Mosque exterior','Cover shoulders. Golden domes. Stunning.',0],
+    ['11:00','Lau Pa Sat lunch','DT Bugis → Telok Ayer. Victorian 1894 hawker.',0],
+    ['13:00','MRT to USS','City Hall → HarbourFront → Sentosa Express.',0],
+    ['13:30','Universal Studios','Express Pass active. Left to Minion Land. Toddler rides: Dino-Soarin, Sesame, Treasure Hunters, Shrek 4D.',0],
+    ['19:00','Return + simple dinner','Room service or Funan food court.',0]
+  ]},
+  {n:6, d:'23 May · Sat', t:'Gardens + Jewel → home', e:'6', i:[
+    ['07:30','Final hotel breakfast','Slow morning. Last buffet.',0],
+    ['09:00','Check out + store luggage','Concierge holds bags all day.',0],
+    ['09:30','MRT to Gardens','City Hall → Bayfront CC · 1 stop. Through MBS.',0],
+    ['10:00','Cloud Forest','35m indoor waterfall. 23°C inside. 60–75 min.',0],
+    ["11:00","Children's Garden (free)","Splash pads + treehouse. Bring swimsuit.",0],
+    ['11:45','Supertree Grove (free)','PropNex playground. Iconic photos.',0],
+    ['12:30','Final Singapore lunch','Lau Pa Sat. Last chicken rice + laksa + satay.',0],
+    ['13:30','Collect luggage','Final check: passports, surprises used ✓',0],
+    ['14:00','Grab to Changi','Luggage + tired toddler — Grab not MRT. S$22–30.',0],
+    ['14:30','Changi Jewel + Canopy','Rain Vortex (free). Foggy Bowls. Son runs wild.',0],
+    ['16:30','Check in + fly home','90 min before. T3 kids play area airside.',0]
+  ]}
+];
+
+const SP = [
+  ['Day 1 · 18 May · 12:30 PM', 'Navigator app reveal', "Hand her your phone with Navigator open: 'Check what's interesting.' Let her find Palo Café already booked. Watch her face. Don't explain.", 'Free · just timing'],
+  ['Day 3 · 20 May · 10:00 PM', 'Decorated cabin reveal', 'Steward decorates while you are at Palo and the fireworks. Step aside at the door — let her walk in first. Say: "Happy birthday, Candice."', 'Free · steward arranges'],
+  ['Day 3 · 20 May · 7:30 PM', 'Palo Café + letter + fireworks', "Italian, adults-only. Place the birthday letter: 'I wrote this in Bali. Read it here.' Silence. Then the gift. Then dessert. Then fireworks at sea — only ones on any cruise ship in the world.", 'S$130–160'],
+  ['Day 4 · 21 May · 10:30 AM', 'Hotel + "from son" card', "Place card on pillow first. Then bring her in. Birthday setup + a mini envelope from your son. She reads it in her son's voice. She cries.", 'Free · you wrote the card'],
+  ['Day 4 · 21 May · 6:00 PM', 'Secret river bumboat', "'Let's walk by the river.' At Clarke Quay, produce tickets: 'We're going on a birthday boat.' 40 minutes past Boat Quay, Merlion, and MBS at golden hour.", 'S$50–56 pre-booked'],
+  ['Day 4 · 21 May · 7:30 PM', 'Tablescape birthday cake', 'Hotel restaurant dinner. Pre-arranged: the team brings out a cake and sings "Happy Birthday Candice." Son will clap. A warm, intimate ending.', 'S$80–130']
+];
+
+const K = 'sgapp2_';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(K+k)); return v===null ? d : v; } catch(e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(K+k, JSON.stringify(v)); } catch(e){} };
+const S = {
+  tk: load('tk', {}),
+  sp: load('sp', {}),
+  ex: load('ex', []),
+  dc: load('dc', {}),
+  jr: load('jr', {}),
+  md: load('md', {}),
+  ph: load('ph', {}),
+  ec: 'Food'
+};
+
+const qs = (s, root) => (root || document).querySelector(s);
+const qsa = (s, root) => Array.from((root || document).querySelectorAll(s));
+
+function toast(m){
+  const t = qs('#tst'); t.textContent = m; t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 1400);
+}
+
+function goto(id){
+  qsa('.page').forEach(p => p.classList.remove('on'));
+  qsa('.tab').forEach(t => t.classList.remove('on'));
+  const pg = qs('#p-'+id); if (pg) pg.classList.add('on');
+  const tb = qs(`.tab[data-pg="${id}"]`); if (tb) tb.classList.add('on');
+  window.scrollTo(0, 0);
+  if (id==='days') renderDays('dcl');
+  if (id==='surp') renderSurprises();
+  if (id==='fin') renderFinance();
+  if (id==='jrn') renderJournal();
+  if (id==='pho') renderPhotos();
+  if (id==='docs') loadDocs();
+  if (id==='recap') renderRecap();
+  refreshStats();
+}
+
+function updateToday(){
+  const now = new Date();
+  const start = new Date(2026, 4, 18);
+  const end = new Date(2026, 4, 23, 23, 59);
+  const diff = Math.ceil((start - now) / 86400000);
+  const cd = qs('#cd'), t = qs('#tdt'), b = qs('#tdb');
+  if (now > end) {
+    cd.textContent = 'Trip complete';
+    t.textContent = 'You did it';
+    b.textContent = 'Finish journal entries and download photos.';
+    return;
+  }
+  if (now >= start) {
+    const d = Math.min(Math.floor((now-start)/86400000)+1, 6);
+    cd.textContent = 'Day '+d+' of 6';
+    t.textContent = 'Day '+d+' · '+D[d-1].t;
+    b.textContent = 'Tap Days for the schedule. Surprises live in the Birthday tab.';
+  } else {
+    cd.textContent = diff+' days to go';
+    t.textContent = 'Pre-trip mode';
+    b.textContent = 'Use this to prepare. Check tasks, save documents, log bookings.';
+  }
+}
+
+function renderDays(containerId){
+  const c = qs('#'+containerId); c.innerHTML = '';
+  D.forEach(d => {
+    const total = d.i.length;
+    const done = d.i.filter((_, i) => S.tk['d'+d.n+'-'+i]).length;
+    const pct = Math.round(done/total*100);
+    const el = document.createElement('div');
+    el.className = 'day';
+    el.dataset.day = d.n;
+    el.innerHTML = `
+      <div class="num">${d.e}</div>
+      <div class="info">
+        <div class="meta">${d.d}</div>
+        <div class="ttl">${d.t}</div>
+        <div class="prog">
+          <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+          <span class="pct">${done}/${total}</span>
+        </div>
+      </div>
+    `;
+    c.appendChild(el);
+  });
+}
+
+function openDay(n){
+  const d = D[n-1];
+  const mc = qs('#mc');
+  let html = `<div class="sheet-eyebrow">${d.d}</div><div class="sheet-title">${d.t}</div>`;
+  d.i.forEach((it, i) => {
+    const k = 'd'+d.n+'-'+i;
+    const done = S.tk[k];
+    const cls = 'item' + (done ? ' done' : '') + (it[3] ? ' s' : '');
+    const ts = fmtTime(done);
+    html += `
+      <div class="${cls}">
+        <div class="tm">${it[0]}</div>
+        <div class="body">
+          <div class="t">${escapeHtml(it[1])}</div>
+          <div class="d">${escapeHtml(it[2])}</div>
+          ${ts ? '<div style="font-size:10.5px;color:var(--ink-3);margin-top:3px">✓ done at '+ts+'</div>' : ''}
+        </div>
+        <div class="check${done ? ' k' : ''}" data-task="${k}">${done ? '✓' : ''}</div>
+      </div>
+    `;
+  });
+  mc.innerHTML = html;
+  qs('#mo').classList.add('on');
+}
+
+function fmtTime(ts){
+  if (!ts || ts === true) return '';
+  const d = new Date(ts);
+  return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ' ' +
+         d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function renderSurprises(){
+  const c = qs('#spl'); c.innerHTML = '';
+  SP.forEach((s, i) => {
+    const k = 's'+i;
+    const done = S.sp[k];
+    const el = document.createElement('div');
+    el.className = 'surp' + (done ? ' done' : '');
+    el.innerHTML = `
+      <div class="surp-head">
+        <div>
+          <div class="surp-meta">${s[0]}</div>
+          <div class="surp-title">${escapeHtml(s[1])}</div>
+        </div>
+        <div class="surp-num">${i+1}</div>
+      </div>
+      <div class="surp-body">${escapeHtml(s[2])}</div>
+      <div class="surp-foot">
+        <div class="surp-cost">${s[3]}</div>
+        <div class="check${done ? ' k' : ''}" data-surp="${k}">${done ? '✓' : ''}</div>
+      </div>
+    `;
+    c.appendChild(el);
+  });
+}
+
+function renderFinance(){
+  const ex = S.ex;
+  const total = ex.reduce((a, e) => a + e.a, 0);
+  qs('#fsp').textContent = total.toFixed(2);
+  qs('#fid').textContent = Math.round(total * 11800).toLocaleString();
+  const cats = {};
+  ex.forEach(e => { cats[e.c] = (cats[e.c] || 0) + e.a; });
+  const fct = qs('#fct');
+  if (Object.keys(cats).length === 0) {
+    fct.innerHTML = '<div class="empty-state">No expenses yet.</div>';
+  } else {
+    fct.innerHTML = Object.entries(cats)
+      .sort((a,b) => b[1]-a[1])
+      .map(([c,v]) => `<div class="cat-row"><span>${c}</span><span class="v">S$ ${v.toFixed(2)}</span></div>`).join('');
+  }
+  const flt = qs('#flt');
+  if (ex.length === 0) {
+    flt.innerHTML = '<div class="empty-state">No expenses logged.</div>';
+  } else {
+    flt.innerHTML = [...ex].reverse().map(e => `
+      <div class="exp">
+        <div><div class="d">${escapeHtml(e.d)}</div><div class="c">${e.c}${e.t ? ' · '+fmtTime(e.t) : ''}</div></div>
+        <div class="a">S$ ${e.a.toFixed(2)}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function addExpense(){
+  const a = parseFloat(qs('#fam').value);
+  const d = qs('#fde').value.trim();
+  if (!a || a <= 0) { toast('Enter an amount'); return; }
+  if (!d) { toast('Enter a description'); return; }
+  S.ex.push({ a, d, c: S.ec, t: Date.now() });
+  save('ex', S.ex);
+  qs('#fam').value = '';
+  qs('#fde').value = '';
+  qs('#ffm').classList.remove('on');
+  renderFinance();
+  refreshStats();
+  toast('Saved');
+}
+
+function renderJournal(){
+  const c = qs('#jrl'); c.innerHTML = '';
+  const moods = ['😴','😊','🤩','😍','🥹'];
+  D.forEach(d => {
+    const jk = 'j'+d.n, mk = 'm'+d.n;
+    const jv = S.jr[jk] || '';
+    const mv = S.md[mk] || '';
+    const el = document.createElement('div');
+    el.className = 'jentry';
+    el.innerHTML = `
+      <h3>Day ${d.n} · ${d.d}</h3>
+      <div class="mood">${moods.map(m => `<button class="mb${mv===m?' on':''}" data-mk="${mk}" data-mv="${m}">${m}</button>`).join('')}</div>
+      <textarea class="input" data-jk="${jk}" placeholder="What happened today — the moments, the feelings, the little things.">${escapeHtml(jv)}</textarea>
+    `;
+    c.appendChild(el);
+  });
+}
+
+function renderPhotos(){
+  const c = qs('#phl'); c.innerHTML = '';
+  D.forEach(d => {
+    const pk = 'p'+d.n;
+    const photos = S.ph[pk] || [];
+    const el = document.createElement('div');
+    el.className = 'pgroup';
+    el.innerHTML = `
+      <div class="pgh"><div class="ttl">Day ${d.n} · ${d.d}</div><div class="ct">${photos.length} photo${photos.length!==1?'s':''}</div></div>
+      <div class="pgrid">
+        ${photos.map(p => `<div class="ph"><img src="${p}"></div>`).join('')}
+        <label class="ph">+<input type="file" accept="image/*" data-day="${d.n}"></label>
+      </div>
+    `;
+    c.appendChild(el);
+  });
+}
+
+function loadDocs(){
+  Object.entries(S.dc).forEach(([k, v]) => {
+    if (!v) return;
+    const showEl = qs(`[data-show="${k}"]`);
+    if (showEl) { showEl.textContent = v; showEl.classList.remove('empty'); }
+    const inp = qs(`[data-save="${k}"]`);
+    if (inp) inp.value = v;
+  });
+}
+
+function refreshStats(){
+  let done = 0, total = 0;
+  D.forEach(d => d.i.forEach((_, i) => { total++; if (S.tk['d'+d.n+'-'+i]) done++; }));
+  qs('#stk').textContent = done + '/' + total;
+  const sd = SP.filter((_, i) => S.sp['s'+i]).length;
+  qs('#ssp').textContent = sd + '/' + SP.length;
+  const total$ = S.ex.reduce((a, e) => a + e.a, 0);
+  qs('#ssd').textContent = 'S$' + total$.toFixed(0);
+  renderDays('dch');
+}
+
+// ===== EVENT WIRING =====
+document.addEventListener('click', (e) => {
+  // tabs and quick links
+  const tab = e.target.closest('[data-pg]');
+  if (tab) { goto(tab.dataset.pg); return; }
+
+  // day card
+  const day = e.target.closest('.day');
+  if (day && day.dataset.day) { openDay(parseInt(day.dataset.day)); return; }
+
+  // task check
+  const check = e.target.closest('[data-task]');
+  if (check) {
+    e.stopPropagation();
+    const k = check.dataset.task;
+    S.tk[k] = S.tk[k] ? false : Date.now(); save('tk', S.tk);
+    const n = parseInt(k.split('-')[0].slice(1));
+    openDay(n); refreshStats();
+    return;
+  }
+
+  // surprise check
+  const surp = e.target.closest('[data-surp]');
+  if (surp) {
+    const k = surp.dataset.surp;
+    S.sp[k] = !S.sp[k]; save('sp', S.sp);
+    renderSurprises(); refreshStats();
+    return;
+  }
+
+  // doc toggle
+  const doc = e.target.closest('[data-toggle]');
+  if (doc && !e.target.closest('.doc-edit') && !e.target.closest('input')) {
+    const id = doc.dataset.toggle;
+    qs('#'+id).classList.toggle('on');
+    return;
+  }
+
+  // expense pills
+  const pill = e.target.closest('.pill[data-c]');
+  if (pill) {
+    qsa('.pill').forEach(x => x.classList.remove('on'));
+    pill.classList.add('on');
+    S.ec = pill.dataset.c;
+    return;
+  }
+
+  // mood
+  const mood = e.target.closest('.mb[data-mk]');
+  if (mood) {
+    const mk = mood.dataset.mk, mv = mood.dataset.mv;
+    S.md[mk] = mv; save('md', S.md);
+    mood.parentElement.querySelectorAll('.mb').forEach(b => b.classList.remove('on'));
+    mood.classList.add('on');
+    return;
+  }
+
+  // modal close
+  if (e.target.id === 'mo' || e.target.id === 'cmBtn') {
+    qs('#mo').classList.remove('on');
+    return;
+  }
+
+  // finance buttons
+  if (e.target.id === 'tfBtn') { qs('#ffm').classList.toggle('on'); return; }
+  if (e.target.id === 'aeBtn') { addExpense(); return; }
+});
+
+// input change (docs save + journal save)
+document.addEventListener('change', (e) => {
+  const ds = e.target.dataset.save;
+  if (ds) {
+    const v = e.target.value.trim();
+    S.dc[ds] = v; save('dc', S.dc);
+    const show = qs(`[data-show="${ds}"]`);
+    if (show) { show.textContent = v || 'Tap to set'; show.classList.toggle('empty', !v); }
+    toast('Saved');
+    return;
+  }
+  const day = e.target.dataset.day;
+  if (day && e.target.type === 'file') {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      const pk = 'p'+day;
+      if (!S.ph[pk]) S.ph[pk] = [];
+      S.ph[pk].push(ev.target.result);
+      save('ph', S.ph); renderPhotos(); toast('Photo saved');
+    };
+    r.readAsDataURL(f);
+    return;
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const jk = e.target.dataset.jk;
+  if (jk) { S.jr[jk] = e.target.value; save('jr', S.jr); }
+});
+
+// init
+updateToday();
+refreshStats();
+loadDocs();
+
+function renderRecap(){
+  const c = qs('#recap-content');
+
+  // totals
+  let tasksDone = 0, tasksTotal = 0;
+  D.forEach(d => d.i.forEach((_,i) => { tasksTotal++; if(S.tk['d'+d.n+'-'+i]) tasksDone++; }));
+  const surprisesDone = SP.filter((_,i) => S.sp['s'+i]).length;
+  const totalSpent = S.ex.reduce((a,e) => a+e.a, 0);
+
+  // expenses by category
+  const cats = {};
+  S.ex.forEach(e => { cats[e.c] = (cats[e.c]||0)+e.a; });
+
+  // surprises by day
+  const surprisesByDay = {};
+  const dayLabels = ['18 May','19 May','20 May','21 May'];
+  SP.forEach((s,i) => {
+    const day = s[0].split('·')[0].trim(); // e.g. "Day 1"
+    if (!surprisesByDay[day]) surprisesByDay[day] = [];
+    surprisesByDay[day].push({title: s[1], done: !!S.sp['s'+i]});
+  });
+
+  let html = `
+    <div class="recap-hero">
+      <h2>Singapore Trip 2026</h2>
+      <p>Randy, Candice &amp; Baby · 18–23 May</p>
+    </div>
+    <div class="recap-stats">
+      <div class="recap-stat"><div class="v">${tasksDone}/${tasksTotal}</div><div class="l">Tasks done</div></div>
+      <div class="recap-stat"><div class="v">${surprisesDone}/6</div><div class="l">Surprises</div></div>
+      <div class="recap-stat"><div class="v">S$${totalSpent.toFixed(0)}</div><div class="l">Spent</div></div>
+    </div>`;
+
+  // per-day journal + surprises
+  D.forEach(d => {
+    const jv = S.jr['j'+d.n] || '';
+    const mv = S.md['m'+d.n] || '';
+    const daySurps = surprisesByDay['Day '+d.n] || [];
+    const photos = (S.ph['p'+d.n] || []).length;
+
+    // tasks done this day with timestamps
+    const dayTasks = d.i.map((it, i) => {
+      const k = 'd'+d.n+'-'+i;
+      const ts = S.tk[k];
+      return ts ? {label: it[1], time: fmtTime(ts)} : null;
+    }).filter(Boolean);
+
+    // expenses logged this day (match by calendar date)
+    const dayDate = new Date(2026, 4, 17 + d.n); // day 1 = May 18
+    const dayExp = S.ex.filter(e => {
+      const ed = new Date(e.t);
+      return ed.getFullYear() === dayDate.getFullYear() &&
+             ed.getMonth() === dayDate.getMonth() &&
+             ed.getDate() === dayDate.getDate();
+    });
+
+    html += `<div class="recap-day">
+      <div class="recap-day-head">
+        <div class="recap-day-num">${d.n}</div>
+        <div>
+          <div class="recap-day-title">${d.t}</div>
+          <div class="recap-day-date">${d.d}${photos ? ' · '+photos+' photo'+(photos!==1?'s':'') : ''}</div>
+        </div>
+        ${mv ? '<div class="recap-day-mood">'+mv+'</div>' : ''}
+      </div>
+      <div class="recap-day-body">
+        <div class="recap-journal">${escapeHtml(jv)}</div>
+        ${daySurps.length ? daySurps.map(s => `
+          <div class="recap-surp-item">
+            <div class="recap-surp-dot ${s.done?'done':'miss'}">${s.done?'✓':'–'}</div>
+            <div>${escapeHtml(s.title)}</div>
+          </div>`).join('') : ''}
+        ${dayTasks.length ? `
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+            <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Tasks completed</div>
+            ${dayTasks.map(t => `
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid var(--line)">
+                <span style="color:var(--ink-2)">${escapeHtml(t.label)}</span>
+                <span style="color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:8px">${t.time}</span>
+              </div>`).join('')}
+          </div>` : ''}
+        ${dayExp.length ? `
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+            <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px">Expenses</div>
+            ${dayExp.map(e => `
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid var(--line)">
+                <span style="color:var(--ink-2)">${escapeHtml(e.d)} <span style="color:var(--ink-3)">${fmtTime(e.t)}</span></span>
+                <span style="font-weight:600;white-space:nowrap;margin-left:8px">S$ ${e.a.toFixed(2)}</span>
+              </div>`).join('')}
+          </div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  // expenses
+  html += `<div class="section-label" style="margin-top:20px">Money</div>
+    <div class="recap-total"><div><div class="lbl">Total spent</div><div class="val">S$ ${totalSpent.toFixed(2)}</div></div><div style="font-size:12px;opacity:.7">≈ IDR ${Math.round(totalSpent*11800).toLocaleString()}</div></div>`;
+
+  if (Object.keys(cats).length) {
+    html += '<div style="background:var(--paper);border:1px solid var(--line);margin-bottom:10px;padding:14px">';
+    html += Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,amt]) =>
+      `<div class="recap-exp-row"><span>${cat}</span><span class="amt">S$ ${amt.toFixed(2)}</span></div>`
+    ).join('');
+    html += '</div>';
+  } else {
+    html += '<div class="empty-state">No expenses logged.</div>';
+  }
+
+  // individual expenses
+  if (S.ex.length) {
+    html += '<div class="section-label">Every expense</div><div style="background:var(--paper);border:1px solid var(--line);padding:14px">';
+    html += [...S.ex].reverse().map(e =>
+      `<div class="recap-exp-row"><span>${escapeHtml(e.d)} <span style="font-size:11px;color:var(--ink-3)">${e.c}</span></span><span class="amt">S$ ${e.a.toFixed(2)}</span></div>`
+    ).join('');
+    html += '</div>';
+  }
+
+  c.innerHTML = html;
+}
+
+// register service worker for offline use
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Singapore Trip 2026",
+  "short_name": "SG Trip",
+  "start_url": "./sg_trip_app.html",
+  "display": "standalone",
+  "background_color": "#f6f2ec",
+  "theme_color": "#1c1917",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231c1917'/><text y='68' x='50' text-anchor='middle' font-size='55'>🇸🇬</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
